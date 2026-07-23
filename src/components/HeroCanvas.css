@@ -1,0 +1,98 @@
+.hero-canvas-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  /* Dynamic viewport height keeps this exact on mobile browsers whose
+     address bar shows/hides and changes 100vh mid-scroll. */
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  /* GSAP's pin plugin adds inline transforms/positioning; this
+     establishes a clean stacking context so it never bleeds into
+     surrounding layout (prevents the horizontal-scroll edge case the
+     pin sometimes introduces on some mobile browsers). */
+  contain: layout paint;
+}
+
+.hero-canvas-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  z-index: 1;
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.hero-canvas.is-ready {
+  opacity: 1;
+}
+
+.hero-canvas-static-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+.hero-canvas-loader {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  z-index: 3;
+}
+
+.hero-canvas-loader-bar {
+  height: 100%;
+  width: 100%;
+  background: #fff;
+  transform-origin: left center;
+  transform: scaleX(0.08);
+  transition: transform 0.25s ease-out;
+}
+
+.hero-canvas-intro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hero-canvas-intro__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 1;
+  transition: opacity 0.3s ease-out;
+}
+
+.hero-canvas-intro__title {
+  position: relative;
+  margin: 0;
+  padding: 0 1rem;
+  color: white;
+  font-size: clamp(3rem, 7vw, 6rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  z-index: 1;
+  opacity: 0.98;
+}
