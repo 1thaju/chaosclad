@@ -12,20 +12,9 @@ import './HeroCanvas.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// How many viewport-heights of scroll the scrub covers. Higher = the
-// user has to scroll further to get through the whole sequence, which
-// reads as a slower/more "cinematic" scrub; lower = snappier.
 const SCROLL_DISTANCE_VH = 300;
 
-/**
- * HeroCanvas
- *
- * Pins itself for `SCROLL_DISTANCE_VH` of scroll and scrubs through an
- * image sequence on a <canvas>, driven entirely by scroll progress
- * (via GSAP ScrollTrigger, synced to Lenis by the parent — see
- * useLenis). Once the sequence finishes, ScrollTrigger unpins and the
- * page continues normally into the next section.
- */
+
 export default function HeroCanvas() {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
@@ -35,8 +24,7 @@ export default function HeroCanvas() {
 
   const prefersReducedMotion = useReducedMotion();
 
-  // Resolved once per mount: picks the desktop or mobile-resolution
-  // frame set based on viewport width at load time.
+
   const [frameUrls] = useState(() => getFrameUrlsForViewport());
 
   const { imagesRef, isReady, loadedCount, totalCount } = useImageSequence(frameUrls, {
@@ -46,18 +34,13 @@ export default function HeroCanvas() {
 
   const { width, height, dpr } = useResizeCanvas(canvasRef, containerRef);
 
-  // Mirrored into a ref so `drawFrame` and the ScrollTrigger effect
-  // below can read the latest size without depending on it — that
-  // keeps the ScrollTrigger instance stable across resizes instead of
-  // being torn down and recreated (which would jump scroll position).
+
   const sizeRef = useRef({ width: 0, height: 0 });
   useEffect(() => {
     sizeRef.current = { width, height };
   }, [width, height]);
 
-  /** Finds the closest already-loaded frame to `index` (search outward)
-   * so a scrub over not-yet-loaded frames shows the nearest available
-   * image instead of a blank/flashing canvas. */
+
   const findNearestLoadedFrame = useMemo(
     () => (index) => {
       const images = imagesRef.current;
