@@ -99,7 +99,7 @@ export default function NextSection() {
               <path d="M12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998z"/>
               <circle cx="18.406" cy="5.594" r="1.44"/>
             </svg>
-            Instagram
+            @chaosclad
           </a>
         </div>
       </div>
