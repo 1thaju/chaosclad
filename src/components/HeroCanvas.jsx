@@ -21,11 +21,13 @@ export default function HeroCanvas() {
   const lastDrawnFrameRef = useRef(-1);
   const scrollTriggerRef = useRef(null);
   const introOverlayRef = useRef(null);
+  const scrollHintHiddenRef = useRef(false);
 
   const prefersReducedMotion = useReducedMotion();
 
 
   const [frameUrls] = useState(() => getFrameUrlsForViewport());
+  const [showScrollHint, setShowScrollHint] = useState(true);
 
   const { imagesRef, isReady, loadedCount, totalCount } = useImageSequence(frameUrls, {
     priorityCount: 10,
@@ -151,6 +153,29 @@ export default function HeroCanvas() {
     };
   }, [isReady, prefersReducedMotion]);
 
+  useEffect(() => {
+    if (!isReady || prefersReducedMotion || !showScrollHint) return undefined;
+    const container = containerRef.current;
+    if (!container) return undefined;
+
+    const hintTrigger = ScrollTrigger.create({
+      trigger: container,
+      start: 'top top',
+      end: '+=1',
+      onUpdate: (self) => {
+        if (self.progress > 0 && !scrollHintHiddenRef.current) {
+          scrollHintHiddenRef.current = true;
+          setShowScrollHint(false);
+          hintTrigger.kill();
+        }
+      },
+    });
+
+    return () => {
+      hintTrigger.kill();
+    };
+  }, [isReady, prefersReducedMotion, showScrollHint]);
+
   const loadProgress = totalCount > 0 ? loadedCount / totalCount : 0;
 
   return (
@@ -188,6 +213,15 @@ export default function HeroCanvas() {
         <div className="hero-canvas-intro__backdrop" aria-hidden="true" />
         <h1 className="hero-canvas-intro__title">CHAOSCLAD</h1>
       </div>
+
+      {showScrollHint && (
+        <div className="hero-canvas-scroll-hint" aria-hidden="true">
+          <span>scroll down</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M7 10l5 5 5-5" />
+          </svg>
+        </div>
+      )}
 
       {!isReady && (
         <div className="hero-canvas-loader" role="status" aria-live="polite">
