@@ -1,9 +1,41 @@
+import { useState } from 'react';
+
 /**
  * NextSection
  * A drop announcement layout with a strong central headline, email
  * capture form, and a single Instagram social call-to-action.
  */
 export default function NextSection() {
+  const [email, setEmail] = useState('');
+  const [popover, setPopover] = useState({
+    visible: false,
+    title: '',
+    body: '',
+    type: 'success',
+  });
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const trimmedEmail = email.trim();
+
+    if (!trimmedEmail) {
+      setPopover({
+        visible: true,
+        title: 'Hold up.',
+        body: 'Enter your email to be notified when Drop 001 lands.',
+        type: 'error',
+      });
+      return;
+    }
+
+    setPopover({
+      visible: true,
+      title: "You're in.",
+      body: `We'll email ${trimmedEmail} the moment Drop 001 goes live.`,
+      type: 'success',
+    });
+  };
+
   return (
     <section className="next-section">
       <div className="next-section__panel">
@@ -16,18 +48,48 @@ export default function NextSection() {
           <span className="next-section__coming">COMING SOON</span>
         </div>
 
-        <form className="next-section__form" onSubmit={(event) => event.preventDefault()}>
+        <form className="next-section__form" onSubmit={handleSubmit}>
           <input
             type="email"
             placeholder="Enter your email"
             aria-label="Email for drop notification"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
           />
           <button type="submit">Notify me</button>
         </form>
 
+        {popover.visible && (
+          <div
+            className={`next-section__popover next-section__popover--${popover.type}`}
+            role="status"
+            aria-live="polite"
+          >
+            <div className="next-section__popover__content">
+              <div className="next-section__popover__icon" aria-hidden="true">
+                {popover.type === 'success' ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M20 6.5L9 17.5 4 12.5" />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 7.5v4.5" strokeLinecap="round" />
+                    <path d="M12 16.5h.01" />
+                  </svg>
+                )}
+              </div>
+
+              <div className="next-section__popover__text">
+                <strong className="next-section__popover__title">{popover.title}</strong>
+                <p className="next-section__popover__body">{popover.body}</p>
+              </div>
+            </div>
+          </div>
+        )}
+
         <div className="next-section__social">
           <a
-            href="https://www.instagram.com"
+            href="https://www.instagram.com/chaosclad?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"

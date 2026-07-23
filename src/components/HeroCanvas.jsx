@@ -12,7 +12,7 @@ import './HeroCanvas.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SCROLL_DISTANCE_VH = 300;
+const SCROLL_DISTANCE_VH = 550;
 
 
 export default function HeroCanvas() {
